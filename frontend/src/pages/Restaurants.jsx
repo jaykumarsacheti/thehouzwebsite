@@ -13,7 +13,7 @@ export default function Restaurants() {
           </FadeIn>
           <FadeIn delay={150}>
             <h1 className="mt-6 sm:mt-8 font-ethereal text-[#F5F1E8] uppercase tracking-[0.08em] text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
-              Six <span className="text-[#D4AF37]">Houses</span>
+              Six <span className="text-[#D4AF37]">Houzes</span>
             </h1>
           </FadeIn>
           <FadeIn delay={300}>
@@ -52,15 +52,15 @@ export default function Restaurants() {
                   </span>
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 md:p-12">
-                  <h2 className="font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl group-hover:text-[#D4AF37] transition-colors duration-700">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 md:p-12">
+                  <h2 className="font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-xl sm:text-3xl md:text-5xl group-hover:text-[#D4AF37] transition-colors duration-700 break-words">
                     {r.name}
                   </h2>
-                  <p className="mt-3 text-sm md:text-base text-[#F5F1E8]/70 font-light max-w-md">
+                  <p className="mt-2 sm:mt-3 text-xs sm:text-sm md:text-base text-[#F5F1E8]/70 font-light max-w-md">
                     {r.tagline}
                   </p>
-                  <div className="mt-6 flex items-center gap-4">
-                    <span className="h-[1px] bg-[#D4AF37] w-10 transition-all duration-700 group-hover:w-20" />
+                  <div className="mt-4 sm:mt-6 flex items-center gap-3 sm:gap-4">
+                    <span className="h-[1px] bg-[#D4AF37] w-8 sm:w-10 transition-all duration-700 group-hover:w-20" />
                     <span className="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37]">
                       Explore →
                     </span>

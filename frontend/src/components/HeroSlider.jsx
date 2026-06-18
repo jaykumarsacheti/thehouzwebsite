@@ -86,21 +86,23 @@ export default function HeroSlider() {
         onClick={prev}
         data-testid="hero-prev"
         aria-label="Previous slide"
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 text-[#D4AF37]/70 hover:text-[#D4AF37] transition-all duration-500 p-3"
+        className="absolute left-1 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 text-[#D4AF37]/70 hover:text-[#D4AF37] transition-all duration-500 p-2 sm:p-3"
       >
-        <ChevronLeft size={28} strokeWidth={1} />
+        <ChevronLeft size={24} strokeWidth={1} className="sm:hidden" />
+        <ChevronLeft size={28} strokeWidth={1} className="hidden sm:block" />
       </button>
       <button
         onClick={next}
         data-testid="hero-next"
         aria-label="Next slide"
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 text-[#D4AF37]/70 hover:text-[#D4AF37] transition-all duration-500 p-3"
+        className="absolute right-1 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 text-[#D4AF37]/70 hover:text-[#D4AF37] transition-all duration-500 p-2 sm:p-3"
       >
-        <ChevronRight size={28} strokeWidth={1} />
+        <ChevronRight size={24} strokeWidth={1} className="sm:hidden" />
+        <ChevronRight size={28} strokeWidth={1} className="hidden sm:block" />
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+      <div className="absolute bottom-6 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-3">
         {slides.map((s, i) => (
           <button
             key={s.slug}

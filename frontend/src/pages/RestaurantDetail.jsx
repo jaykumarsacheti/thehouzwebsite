@@ -1,12 +1,9 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
-import { MapPin, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { MapPin, X, ChevronLeft, ChevronRight, Instagram, ArrowRight } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
-import {
-  RESTAURANTS,
-  FOOD_CATEGORIES,
-  MENU_IMAGES,
-} from "@/data/restaurants";
+import MenuScroll from "@/components/MenuScroll";
+import { RESTAURANTS, FOOD_CATEGORIES } from "@/data/restaurants";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 export default function RestaurantDetail() {
@@ -44,27 +41,29 @@ export default function RestaurantDetail() {
     restaurant.address
   )}&output=embed`;
 
+  const otherHouzes = RESTAURANTS.filter((r) => r.slug !== restaurant.slug).slice(0, 3);
+
   return (
     <div data-testid="restaurant-detail-page" className="bg-[#0A0A0A] text-[#F5F1E8]">
       {/* Hero */}
-      <section className="relative h-[85vh] min-h-[560px] w-full overflow-hidden">
+      <section className="relative h-[70vh] sm:h-[85vh] min-h-[440px] sm:min-h-[560px] w-full overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center hero-zoom"
           style={{ backgroundImage: `url(${restaurant.hero})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-black/45 to-[#0A0A0A]/60" />
 
-        <div className="relative h-full flex flex-col items-center justify-end pb-20 md:pb-28 text-center px-6">
+        <div className="relative h-full flex flex-col items-center justify-end pb-12 sm:pb-20 md:pb-28 text-center px-5 sm:px-6">
           <FadeIn>
-            <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">{restaurant.city}</p>
+            <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">{restaurant.city}</p>
           </FadeIn>
           <FadeIn delay={150}>
-            <h1 className="mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.08em] text-4xl sm:text-6xl md:text-7xl lg:text-8xl">
+            <h1 className="mt-4 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] sm:tracking-[0.08em] text-3xl sm:text-5xl md:text-7xl lg:text-8xl leading-[1] break-words max-w-full">
               <span className="text-[#D4AF37]">{restaurant.name}</span>
             </h1>
           </FadeIn>
           <FadeIn delay={300}>
-            <p className="mt-6 text-sm md:text-base font-light tracking-[0.2em] uppercase text-[#F5F1E8]/75 max-w-2xl">
+            <p className="mt-4 sm:mt-6 text-[11px] sm:text-sm md:text-base font-light tracking-[0.2em] uppercase text-[#F5F1E8]/75 max-w-2xl px-3">
               {restaurant.tagline}
             </p>
           </FadeIn>
@@ -72,47 +71,62 @@ export default function RestaurantDetail() {
       </section>
 
       {/* Info */}
-      <section className="py-28 md:py-36 px-6 md:px-12 lg:px-16 border-t border-[#D4AF37]/15">
-        <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+      <section className="py-16 sm:py-28 md:py-36 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15">
+        <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
           <FadeIn className="md:col-span-5">
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Address —</p>
-            <div className="mt-6 flex items-start gap-3 text-[#F5F1E8]">
+            <div className="mt-5 sm:mt-6 flex items-start gap-3 text-[#F5F1E8]">
               <MapPin size={18} strokeWidth={1.2} className="text-[#D4AF37] mt-1 flex-shrink-0" />
               <p
                 data-testid="restaurant-address"
-                className="font-light leading-relaxed text-base md:text-lg max-w-md"
+                className="font-light leading-relaxed text-sm sm:text-base md:text-lg max-w-md"
               >
                 {restaurant.address}
               </p>
             </div>
-            <button
-              onClick={() => openLightbox(MENU_IMAGES, 0)}
-              data-testid="open-menu-lightbox"
-              className="mt-10 border border-[#D4AF37] text-[#D4AF37] px-8 py-3 uppercase tracking-[0.3em] text-[11px] hover:bg-[#D4AF37] hover:text-[#0A0A0A] transition-all duration-700"
-            >
-              View Menu
-            </button>
+
+            {restaurant.instagram && (
+              <a
+                href={restaurant.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="restaurant-instagram"
+                className="mt-8 sm:mt-10 inline-flex items-center gap-3 group"
+              >
+                <span className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 border border-[#D4AF37] text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-[#0A0A0A] transition-all duration-700">
+                  <Instagram size={18} strokeWidth={1.2} />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[10px] uppercase tracking-[0.4em] text-[#F5F1E8]/50">
+                    Follow
+                  </span>
+                  <span className="font-serif-display text-[#D4AF37] text-base sm:text-lg group-hover:underline underline-offset-4">
+                    {restaurant.instagramHandle}
+                  </span>
+                </span>
+              </a>
+            )}
           </FadeIn>
 
           <FadeIn delay={200} className="md:col-span-7">
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— About the house —</p>
-            <p className="mt-6 font-serif-display text-2xl md:text-3xl lg:text-4xl leading-[1.3] text-[#F5F1E8]">
+            <p className="mt-5 sm:mt-6 font-serif-display text-lg sm:text-2xl md:text-3xl lg:text-4xl leading-[1.4] sm:leading-[1.35] text-[#F5F1E8]">
               {restaurant.description}
             </p>
           </FadeIn>
         </div>
       </section>
 
-      {/* Ambience gallery */}
-      <section className="py-20 md:py-28 px-6 md:px-12 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]">
+      {/* Gallery (was Ambience > Inside the house) */}
+      <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]">
         <div className="max-w-[1500px] mx-auto">
           <FadeIn>
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Ambience —</p>
-            <h2 className="mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-3xl md:text-5xl">
-              Inside the house
+            <h2 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
+              Gallery
             </h2>
           </FadeIn>
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+          <div className="mt-10 sm:mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
             {restaurant.ambience.map((src, i) => (
               <FadeIn key={src} delay={i * 80}>
                 <button
@@ -122,7 +136,8 @@ export default function RestaurantDetail() {
                 >
                   <img
                     src={src}
-                    alt={`${restaurant.name} ambience ${i + 1}`}
+                    alt={`${restaurant.name} gallery ${i + 1}`}
+                    loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
                   />
                 </button>
@@ -141,16 +156,12 @@ export default function RestaurantDetail() {
         >
           <div className="max-w-[1500px] mx-auto">
             <FadeIn>
-              <div className="flex items-end justify-between flex-wrap gap-4">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">
-                    — Chapter 0{ci + 1} —
-                  </p>
-                  <h3 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
-                    {label}
-                  </h3>
-                </div>
-              </div>
+              <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">
+                — Chapter 0{ci + 1} —
+              </p>
+              <h3 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
+                {label}
+              </h3>
             </FadeIn>
             <div className="mt-10 sm:mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
               {images.map((src, i) => (
@@ -163,6 +174,7 @@ export default function RestaurantDetail() {
                     <img
                       src={src}
                       alt={`${label} ${i + 1}`}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
                     />
                   </button>
@@ -173,8 +185,29 @@ export default function RestaurantDetail() {
         </section>
       ))}
 
+      {/* Menu — vertical scrolling reader */}
+      <section
+        id="menu"
+        data-testid="menu-section"
+        className="py-20 sm:py-28 md:py-36 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]"
+      >
+        <div className="max-w-[1100px] mx-auto">
+          <FadeIn className="text-center mb-12 sm:mb-16 md:mb-20">
+            <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— The Menu —</p>
+            <h2 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
+              Read &amp; Linger
+            </h2>
+            <p className="mt-5 sm:mt-6 text-[#F5F1E8]/55 font-light text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+              Scroll slowly. Each page reveals as you pass — a quiet way to read what we&apos;re
+              pouring and plating tonight.
+            </p>
+          </FadeIn>
+          <MenuScroll images={restaurant.menu} />
+        </div>
+      </section>
+
       {/* Map */}
-      <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]">
+      <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15">
         <div className="max-w-[1500px] mx-auto">
           <FadeIn>
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Find us —</p>
@@ -184,7 +217,7 @@ export default function RestaurantDetail() {
           </FadeIn>
           <FadeIn delay={150}>
             <div
-              className="mt-10 sm:mt-12 w-full h-[320px] sm:h-[420px] md:h-[520px] border border-[#D4AF37]/20 overflow-hidden"
+              className="mt-10 sm:mt-12 w-full h-[300px] sm:h-[420px] md:h-[520px] border border-[#D4AF37]/20 overflow-hidden"
               data-testid="restaurant-map"
             >
               <iframe
@@ -194,25 +227,113 @@ export default function RestaurantDetail() {
                 height="100%"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                style={{ border: 0, filter: "invert(0.92) hue-rotate(180deg) saturate(0.3) brightness(0.95) contrast(0.95)" }}
+                style={{
+                  border: 0,
+                  filter:
+                    "invert(0.92) hue-rotate(180deg) saturate(0.3) brightness(0.95) contrast(0.95)",
+                }}
               />
             </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* Back link */}
-      <section className="py-20 md:py-28 px-6 text-center border-t border-[#D4AF37]/15">
-        <Link
-          to="/our-restaurants"
-          data-testid="back-to-restaurants"
-          className="gold-link uppercase tracking-[0.3em] text-[11px] text-[#D4AF37]"
-        >
-          ← Back to all houses
-        </Link>
+      {/* Quick Links */}
+      <section
+        data-testid="quick-links"
+        className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]"
+      >
+        <div className="max-w-[1500px] mx-auto">
+          <FadeIn>
+            <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Quick Links —</p>
+            <h2 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
+              Keep exploring
+            </h2>
+          </FadeIn>
+
+          <div className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+            {/* Other restaurants */}
+            <div className="md:col-span-8">
+              <p className="text-[10px] uppercase tracking-[0.4em] text-[#F5F1E8]/40 mb-6">
+                Other houzes
+              </p>
+              <ul className="divide-y divide-[#D4AF37]/15 border-y border-[#D4AF37]/15">
+                {otherHouzes.map((r) => (
+                  <li key={r.slug}>
+                    <Link
+                      to={`/our-restaurants/${r.slug}`}
+                      data-testid={`quick-link-${r.slug}`}
+                      className="group flex items-center justify-between gap-4 py-5 sm:py-6 transition-colors duration-500 hover:bg-[#0A0A0A]/40"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37]">
+                          {r.city}
+                        </p>
+                        <p className="mt-2 font-ethereal uppercase tracking-[0.06em] text-lg sm:text-2xl md:text-3xl text-[#F5F1E8] group-hover:text-[#D4AF37] transition-colors duration-700 truncate">
+                          {r.name}
+                        </p>
+                      </div>
+                      <ArrowRight
+                        size={20}
+                        strokeWidth={1.2}
+                        className="text-[#D4AF37] flex-shrink-0 transition-transform duration-700 group-hover:translate-x-2"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Navigation */}
+            <div className="md:col-span-4">
+              <p className="text-[10px] uppercase tracking-[0.4em] text-[#F5F1E8]/40 mb-6">
+                Navigate
+              </p>
+              <ul className="space-y-4 text-[#F5F1E8] font-light">
+                <li>
+                  <Link to="/our-restaurants" className="gold-link uppercase text-[11px] tracking-[0.3em]">
+                    All Restaurants
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/our-story" className="gold-link uppercase text-[11px] tracking-[0.3em]">
+                    Our Story
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="gold-link uppercase text-[11px] tracking-[0.3em]">
+                    Contact
+                  </Link>
+                </li>
+                {restaurant.instagram && (
+                  <li>
+                    <a
+                      href={restaurant.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gold-link uppercase text-[11px] tracking-[0.3em] text-[#D4AF37]"
+                    >
+                      Instagram ↗
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 sm:mt-16 text-center">
+            <Link
+              to="/our-restaurants"
+              data-testid="back-to-restaurants"
+              className="gold-link uppercase tracking-[0.3em] text-[11px] text-[#D4AF37]"
+            >
+              ← Back to all houzes
+            </Link>
+          </div>
+        </div>
       </section>
 
-      {/* Lightbox */}
+      {/* Lightbox (used by Gallery + Food sections) */}
       <Dialog open={lightbox.open} onOpenChange={(o) => !o && closeLightbox()}>
         <DialogContent
           data-testid="lightbox-dialog"

@@ -8,6 +8,8 @@ export const RESTAURANTS = [
     tagline: "A signature address in Kalyani Nagar.",
     address:
       "Mulik Capital, Kalyani Nagar, Pune, Maharashtra 411014",
+    instagram: "https://instagram.com/thehouz_pune",
+    instagramHandle: "@thehouz_pune",
     hero:
       "https://images.unsplash.com/photo-1680946496238-5272d3c407fc?crop=entropy&cs=srgb&fm=jpg&w=2000&q=85",
     description:
@@ -18,6 +20,13 @@ export const RESTAURANTS = [
       "https://images.unsplash.com/photo-1592861956120-e524fc739696?w=1400&q=80",
       "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80",
     ],
+    menu: [
+      "https://images.unsplash.com/photo-1625173616412-7b403d49a41e?w=1600&q=85",
+      "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=1600&q=85",
+      "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=85",
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&q=85",
+      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85",
+    ],
   },
   {
     slug: "affairs",
@@ -27,6 +36,8 @@ export const RESTAURANTS = [
     tagline: "Curated indulgence in the heart of the city.",
     address:
       "Mulik Capital, Kalyani Nagar, Pune, Maharashtra 411014",
+    instagram: "https://instagram.com/affairs_pune",
+    instagramHandle: "@affairs_pune",
     hero:
       "https://images.unsplash.com/photo-1577892210326-4b00a7a9cb47?crop=entropy&cs=srgb&fm=jpg&w=2000&q=85",
     description:
@@ -37,6 +48,13 @@ export const RESTAURANTS = [
       "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1400&q=80",
       "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1400&q=80",
     ],
+    menu: [
+      "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=1600&q=85",
+      "https://images.unsplash.com/photo-1625173616412-7b403d49a41e?w=1600&q=85",
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&q=85",
+      "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=85",
+      "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&q=80",
+    ],
   },
   {
     slug: "360-degree-revolving",
@@ -46,6 +64,8 @@ export const RESTAURANTS = [
     tagline: "Dining above the city, rotating with the skyline.",
     address:
       "Bhosale Shinde Arcade, Jangali Maharaj Rd, Pulachi Wadi, Deccan Gymkhana, Pune, Maharashtra 411004",
+    instagram: "https://instagram.com/360degreerevolving",
+    instagramHandle: "@360degreerevolving",
     hero:
       "https://images.unsplash.com/photo-1726835498689-b4f6dbcdbdfb?crop=entropy&cs=srgb&fm=jpg&w=2000&q=85",
     description:
@@ -56,6 +76,13 @@ export const RESTAURANTS = [
       "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=80",
       "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=80",
     ],
+    menu: [
+      "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=85",
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&q=85",
+      "https://images.unsplash.com/photo-1625173616412-7b403d49a41e?w=1600&q=85",
+      "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=1600&q=85",
+      "https://images.unsplash.com/photo-1546195643-70f48f9c5b87?w=1600&q=80",
+    ],
   },
   {
     slug: "houz-on-the-top",
@@ -65,6 +92,8 @@ export const RESTAURANTS = [
     tagline: "Rooftop romance at the 7th floor.",
     address:
       "Bhosale Shinde Arcade, 7th Floor, Z Bridge, Jangali Maharaj Rd, Pulachi Wadi, Deccan Gymkhana, Pune, Maharashtra 411004",
+    instagram: "https://instagram.com/houzonthetop",
+    instagramHandle: "@houzonthetop",
     hero:
       "https://images.unsplash.com/photo-1709548145082-04d0cde481d4?crop=entropy&cs=srgb&fm=jpg&w=2000&q=85",
     description:
@@ -75,6 +104,13 @@ export const RESTAURANTS = [
       "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=80",
       "https://images.unsplash.com/photo-1592861956120-e524fc739696?w=1400&q=80",
     ],
+    menu: [
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&q=85",
+      "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=1600&q=85",
+      "https://images.unsplash.com/photo-1625173616412-7b403d49a41e?w=1600&q=85",
+      "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=85",
+      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80",
+    ],
   },
   {
     slug: "affairs-the-cafe",
@@ -84,6 +120,8 @@ export const RESTAURANTS = [
     tagline: "Daylight rituals on the 8th floor.",
     address:
       "Bhosale Shinde Arcade, 8th Floor, JM Road, Deccan Gymkhana, Near Dena Bank, West Pune 411004",
+    instagram: "https://instagram.com/affairsthecafe",
+    instagramHandle: "@affairsthecafe",
     hero:
       "https://images.pexels.com/photos/4577715/pexels-photo-4577715.jpeg?auto=compress&cs=tinysrgb&w=2000",
     description:
@@ -94,6 +132,13 @@ export const RESTAURANTS = [
       "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1400&q=80",
       "https://images.unsplash.com/photo-1525610553991-2bede1a236e2?w=1400&q=80",
     ],
+    menu: [
+      "https://images.unsplash.com/photo-1625173616412-7b403d49a41e?w=1600&q=85",
+      "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=85",
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&q=85",
+      "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=1600&q=85",
+      "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80",
+    ],
   },
   {
     slug: "the-houz-kitchen-and-bar",
@@ -103,6 +148,8 @@ export const RESTAURANTS = [
     tagline: "Our first chapter outside Pune.",
     address:
       "Plot No. 02, Sector Number 6 Rd, Sector 5, Ghansoli E, Navi Mumbai, Maharashtra 400701",
+    instagram: "https://instagram.com/thehouz_navimumbai",
+    instagramHandle: "@thehouz_navimumbai",
     hero:
       "https://images.pexels.com/photos/8775053/pexels-photo-8775053.jpeg?auto=compress&cs=tinysrgb&w=2000",
     description:
@@ -112,6 +159,13 @@ export const RESTAURANTS = [
       "https://images.unsplash.com/photo-1592861956120-e524fc739696?w=1400&q=80",
       "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=80",
       "https://images.unsplash.com/photo-1546195643-70f48f9c5b87?w=1400&q=80",
+    ],
+    menu: [
+      "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=1600&q=85",
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1600&q=85",
+      "https://images.unsplash.com/photo-1625173616412-7b403d49a41e?w=1600&q=85",
+      "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1600&q=85",
+      "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1600&q=80",
     ],
   },
 ];
@@ -143,8 +197,3 @@ export const FOOD_CATEGORIES = {
     "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1400&q=80",
   ],
 };
-
-export const MENU_IMAGES = [
-  "https://images.unsplash.com/photo-1625173616412-7b403d49a41e?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
-  "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
-];

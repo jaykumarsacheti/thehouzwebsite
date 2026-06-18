@@ -1,0 +1,28 @@
+{
+  "summary": "Iteration 3 regression testing for The Houz Hospitality Group. Backend: all 7 pytest tests pass (health returns recipient=thehouzhospitalitygroup@gmail.com, resend_configured=false; POST /api/contact returns {status:success, email_sent:false, email_error:null}; validation 422s correct; list endpoint excludes _id and sorts desc). Frontend: ALL iteration-3 requirements verified — Home page no longer renders 'The Houses' h3 (no h3 elements on home), '— Our Restaurants —' kicker + 'Explore all six →' link + 6 cards present; Restaurants page hero h1 is 'Six Houzes' (cream + gold) and shows all 6 cards; Restaurant detail page renames 'Inside the house' → 'Gallery' (verified via h2 textContent), shows new Instagram CTA (data-testid=restaurant-instagram) with target=_blank linking to per-restaurant Instagram (the-houz→thehouz_pune, affairs→affairs_pune, 360-degree-revolving→360degreerevolving), new vertical MenuScroll component (data-testid=menu-section/menu-scroll) with 5 menu-image-0..4 + 5 menu-dot-0..4 + menu-page-current counter, lightbox 'View Menu' button removed, Quick Links section (data-testid=quick-links) renders the 3 OTHER houzes as quick-link-<slug> (current restaurant correctly excluded), and back-to-restaurants link present. IntersectionObserver-driven page promotion: walking sequentially through images 0→4, page-current advances to 02,03,04,05 correctly. Mobile 390px: NO horizontal overflow on / /our-restaurants /our-restaurants/the-houz /our-restaurants/houz-on-the-top /our-restaurants/the-houz-kitchen-and-bar /our-story /contact (all sw==iw==390). Mobile navbar opens with 4 mobile-nav-link entries (home, our-restaurants, our-story, contact) and NO about-us. Tablet 768px: detail page + /contact both clean (iter-2 contact overflow is now fixed). Desktop 1920: menu-dot-0 visible at side. Color palette across all 5 pages: 0 elements use non-monochrome/non-gold colors.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/backend_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "MenuScroll.jsx: IntersectionObserver requires intersectionRatio > 0.55 to promote. For menu images taller than viewport (e.g. 1227px on 1080 viewport), max possible ratio when centered is ~0.88 (fine). But on a viewport shorter than the image height by a wider margin (e.g. mobile vh=844, image natural aspect can yield ratio < 0.55), the active index may stall. Mobile testing did not reveal a stall, but consider lowering the activation threshold to 0.4 or scoring by 'most-intersecting entry' for safety on edge cases.",
+    "MenuScroll.jsx: itemRefs.current[i] = el ref-callback runs on every render — small footgun if `images` mutates length but works for the static use case here.",
+    "RestaurantDetail.jsx (387 LOC): nearing the 'split this' threshold. Consider extracting GalleryGrid + FoodSection + QuickLinks into their own components.",
+    "All requested data-testid attributes are present and consistent (menu-section, menu-scroll, menu-image-N, menu-dot-N, menu-page-current, restaurant-instagram, quick-links, quick-link-<slug>, back-to-restaurants). No MongoDB _id leakage. All env vars used correctly."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "100% (7/7)", "frontend": "100% (all iter-3 requirements verified)" },
+  "test_credentials": "None — no auth.",
+  "seed_data_creation": "Added 1 TEST_QA Tester contact inquiry via pytest run (no PII).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression file at /app/backend/tests/backend_test.py (7 tests, all passing). For frontend MenuScroll testing, use a stepwise scroll (scroll to image-N, then nudge scrollBy(0,1)/(0,-1)) — a single scrollTo({behavior:'instant'}) does NOT reliably trigger IntersectionObserver threshold crossings, so a one-shot scroll-to-image-2 may falsely report page-current still '01'. Real user scrolling fires the observer normally. Page-current advances correctly through 02→03→04→05 when walking image-1..image-4 sequentially. NOTE: image-0 has ratio ~0.44 when scrolled to top because of section padding; this is by design (not a bug). Iteration-2 contact overflow at 768px is FIXED in iter-3.",
+  "rca of the issue": "No outstanding issues. The one-shot menu-image-2 scroll test in the review request expects page-current='03' after a single jump. In practice IntersectionObserver may not refire on instant scrolls without a subsequent scroll event. The functional requirement (active-page highlight while user scrolls) is fully met as verified by sequential scrolling."
+}

@@ -34,7 +34,7 @@ export default function Navbar() {
           : "bg-gradient-to-b from-black/40 to-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-[1500px] mx-auto px-5 sm:px-6 md:px-10 lg:px-16 h-20 sm:h-24 md:h-28 flex items-center justify-between gap-4">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16 h-16 sm:h-24 md:h-28 flex items-center justify-between gap-3">
         <Link
           to="/"
           data-testid="navbar-logo"
@@ -43,7 +43,7 @@ export default function Navbar() {
           <img
             src="/houz-logo.png"
             alt="The Houz Hospitality Group"
-            className="h-14 sm:h-16 md:h-20 w-auto object-contain"
+            className="h-11 sm:h-16 md:h-20 w-auto object-contain"
           />
           <span className="hidden sm:block font-body text-[#F5F1E8] text-[10px] md:text-[11px] tracking-[0.4em] uppercase border-l border-[#D4AF37]/40 pl-3 sm:pl-4">
             Hospitality

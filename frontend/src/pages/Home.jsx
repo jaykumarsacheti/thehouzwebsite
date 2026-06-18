@@ -52,13 +52,8 @@ export default function Home() {
       {/* Restaurants strip */}
       <section className="bg-[#000000] py-20 sm:py-24 md:py-32 border-t border-[#D4AF37]/10">
         <div className="max-w-[1500px] mx-auto px-5 sm:px-6 md:px-10 lg:px-16">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-16 md:mb-20">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Our Restaurants —</p>
-              <h3 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
-                The Houses
-              </h3>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-12 sm:mb-16 md:mb-20">
+            <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Our Restaurants —</p>
             <Link
               to="/our-restaurants"
               data-testid="home-restaurants-explore"
@@ -81,12 +76,12 @@ export default function Home() {
                     style={{ backgroundImage: `url(${r.hero})` }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-black/40 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-7 md:p-8">
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:p-8">
                     <p className="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37]">{r.city}</p>
-                    <h4 className="mt-3 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl md:text-3xl group-hover:text-[#D4AF37] transition-colors duration-700">
+                    <h4 className="mt-2 sm:mt-3 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-xl sm:text-2xl md:text-3xl group-hover:text-[#D4AF37] transition-colors duration-700 break-words">
                       {r.name}
                     </h4>
-                    <div className="mt-5 h-[1px] w-10 bg-[#D4AF37] transition-all duration-700 group-hover:w-24" />
+                    <div className="mt-4 sm:mt-5 h-[1px] w-10 bg-[#D4AF37] transition-all duration-700 group-hover:w-24" />
                   </div>
                 </Link>
               </FadeIn>
