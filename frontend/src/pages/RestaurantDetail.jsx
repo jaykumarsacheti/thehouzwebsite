@@ -136,7 +136,7 @@ export default function RestaurantDetail() {
       {Object.entries(FOOD_CATEGORIES).map(([label, images], ci) => (
         <section
           key={label}
-          className="py-20 md:py-28 px-6 md:px-12 lg:px-16 border-t border-[#D4AF37]/15"
+          className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15"
           data-testid={`food-section-${label.toLowerCase()}`}
         >
           <div className="max-w-[1500px] mx-auto">
@@ -146,13 +146,13 @@ export default function RestaurantDetail() {
                   <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">
                     — Chapter 0{ci + 1} —
                   </p>
-                  <h3 className="mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-3xl md:text-5xl">
+                  <h3 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
                     {label}
                   </h3>
                 </div>
               </div>
             </FadeIn>
-            <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+            <div className="mt-10 sm:mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
               {images.map((src, i) => (
                 <FadeIn key={src} delay={i * 70}>
                   <button
@@ -174,17 +174,17 @@ export default function RestaurantDetail() {
       ))}
 
       {/* Map */}
-      <section className="py-20 md:py-28 px-6 md:px-12 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]">
+      <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]">
         <div className="max-w-[1500px] mx-auto">
           <FadeIn>
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Find us —</p>
-            <h2 className="mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-3xl md:text-5xl">
+            <h2 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
               Location
             </h2>
           </FadeIn>
           <FadeIn delay={150}>
             <div
-              className="mt-12 w-full h-[420px] md:h-[520px] border border-[#D4AF37]/20 overflow-hidden"
+              className="mt-10 sm:mt-12 w-full h-[320px] sm:h-[420px] md:h-[520px] border border-[#D4AF37]/20 overflow-hidden"
               data-testid="restaurant-map"
             >
               <iframe

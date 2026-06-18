@@ -48,7 +48,7 @@ export default function HeroSlider() {
               }`}
               style={{ transitionDelay: i === index ? "300ms" : "0ms" }}
             >
-              Houz &amp; Affairs · Maharashtra
+              Houz Hospitality · Maharashtra
             </p>
             <h1
               className={`font-ethereal text-[#F5F1E8] tracking-[0.08em] uppercase leading-[0.95] text-4xl sm:text-6xl md:text-7xl lg:text-8xl transition-all duration-[1200ms] ${

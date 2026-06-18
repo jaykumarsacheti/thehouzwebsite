@@ -5,16 +5,24 @@ export default function Footer() {
   return (
     <footer
       data-testid="site-footer"
-      className="bg-[#000000] border-t border-[#D4AF37]/15 text-[#F5F1E8] mt-32"
+      className="bg-[#000000] border-t border-[#D4AF37]/15 text-[#F5F1E8] mt-24 md:mt-32"
     >
-      <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16 py-20 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className="max-w-[1500px] mx-auto px-5 sm:px-6 md:px-10 lg:px-16 py-16 md:py-20 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12">
         <div className="md:col-span-2">
-          <Link
-            to="/"
-            data-testid="footer-logo"
-            className="font-ethereal text-2xl md:text-3xl tracking-[0.15em] text-[#D4AF37]"
-          >
-            HOUZ <span className="text-[#F5F1E8]">&amp;</span> AFFAIRS
+          <Link to="/" data-testid="footer-logo" className="flex items-center gap-3">
+            <img
+              src="/houz-logo.png"
+              alt="The Houz Hospitality Group"
+              className="h-12 md:h-14 w-auto object-contain"
+            />
+            <span className="flex flex-col leading-tight">
+              <span className="font-ethereal text-[#D4AF37] text-base md:text-lg tracking-[0.22em] uppercase">
+                The Houz
+              </span>
+              <span className="font-body text-[#F5F1E8] text-[10px] md:text-[11px] tracking-[0.4em] uppercase">
+                Hospitality Group
+              </span>
+            </span>
           </Link>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-[#F5F1E8]/60 font-light">
             Six addresses across Maharashtra. One quiet obsession with hospitality.
@@ -23,23 +31,14 @@ export default function Footer() {
 
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] mb-4">Contact</p>
-          <ul className="space-y-3 text-sm font-light text-[#F5F1E8]/80">
+          <ul className="space-y-3 text-sm font-light text-[#F5F1E8]/80 break-all">
             <li>
               <a
-                href="mailto:ashkhabia@gmail.com"
+                href="mailto:thehouzhospitalitygroup@gmail.com"
                 data-testid="footer-email-1"
                 className="gold-link"
               >
-                ashkhabia@gmail.com
-              </a>
-            </li>
-            <li>
-              <a
-                href="mailto:prakher.agarwal@gmail.com"
-                data-testid="footer-email-2"
-                className="gold-link"
-              >
-                prakher.agarwal@gmail.com
+                thehouzhospitalitygroup@gmail.com
               </a>
             </li>
           </ul>
@@ -77,11 +76,11 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-[#D4AF37]/15">
-        <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16 py-6 flex flex-col md:flex-row items-center justify-between gap-2">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#F5F1E8]/40">
-            © {new Date().getFullYear()} Houz &amp; Affairs Hospitality
+        <div className="max-w-[1500px] mx-auto px-5 sm:px-6 md:px-10 lg:px-16 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#F5F1E8]/40">
+            © {new Date().getFullYear()} The Houz Hospitality Group
           </p>
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#F5F1E8]/40">
+          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-[#F5F1E8]/40">
             Maharashtra · India
           </p>
         </div>

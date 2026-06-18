@@ -67,7 +67,7 @@ def _build_html_email(payload: ContactInquiryCreate) -> str:
           <tr>
             <td style="padding:32px;border-bottom:1px solid rgba(212,175,55,0.3);">
               <h1 style="color:#D4AF37;margin:0;letter-spacing:0.15em;text-transform:uppercase;font-size:22px;">New Inquiry</h1>
-              <p style="color:rgba(245,241,232,0.6);margin:8px 0 0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;">Houz &amp; Affairs Hospitality</p>
+              <p style="color:rgba(245,241,232,0.6);margin:8px 0 0;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;">The Houz Hospitality Group</p>
             </td>
           </tr>
           <tr>

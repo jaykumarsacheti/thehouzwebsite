@@ -6,7 +6,6 @@ const LINKS = [
   { to: "/", label: "Home" },
   { to: "/our-restaurants", label: "Our Restaurants" },
   { to: "/our-story", label: "Our Story" },
-  { to: "/about-us", label: "About Us" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -31,17 +30,29 @@ export default function Navbar() {
       data-testid="site-navbar"
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-700 ease-out ${
         scrolled
-          ? "bg-[#0A0A0A]/90 backdrop-blur-xl border-b border-[#D4AF37]/15"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-[#0A0A0A]/92 backdrop-blur-xl border-b border-[#D4AF37]/15"
+          : "bg-gradient-to-b from-black/40 to-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16 h-20 md:h-24 flex items-center justify-between">
+      <div className="max-w-[1500px] mx-auto px-5 sm:px-6 md:px-10 lg:px-16 h-16 sm:h-20 md:h-24 flex items-center justify-between gap-4">
         <Link
           to="/"
           data-testid="navbar-logo"
-          className="font-ethereal text-2xl md:text-3xl tracking-[0.15em] text-[#D4AF37] leading-none"
+          className="flex items-center gap-3 group leading-none"
         >
-          HOUZ <span className="text-[#F5F1E8]">&amp;</span> AFFAIRS
+          <img
+            src="/houz-logo.png"
+            alt="The Houz Hospitality Group"
+            className="h-9 sm:h-11 md:h-12 w-auto object-contain"
+          />
+          <span className="hidden sm:flex flex-col leading-tight">
+            <span className="font-ethereal text-[#D4AF37] text-[13px] md:text-[15px] tracking-[0.25em] uppercase">
+              The Houz
+            </span>
+            <span className="font-body text-[#F5F1E8] text-[9px] md:text-[10px] tracking-[0.4em] uppercase">
+              Hospitality Group
+            </span>
+          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -81,7 +92,7 @@ export default function Navbar() {
           open ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <nav className="flex flex-col py-6 px-8 gap-5">
+        <nav className="flex flex-col py-6 px-6 sm:px-8 gap-5">
           {LINKS.map((l) => (
             <NavLink
               key={l.to}

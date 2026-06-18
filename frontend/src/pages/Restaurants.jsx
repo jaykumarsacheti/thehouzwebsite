@@ -6,18 +6,18 @@ export default function Restaurants() {
   return (
     <div data-testid="restaurants-page" className="bg-[#0A0A0A] text-[#F5F1E8]">
       {/* Header */}
-      <section className="pt-40 md:pt-48 pb-20 md:pb-28 px-6 md:px-12 lg:px-16">
+      <section className="pt-32 sm:pt-40 md:pt-48 pb-16 sm:pb-20 md:pb-28 px-5 sm:px-6 md:px-10 lg:px-16">
         <div className="max-w-[1400px] mx-auto">
           <FadeIn>
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Our Restaurants —</p>
           </FadeIn>
           <FadeIn delay={150}>
-            <h1 className="mt-8 font-ethereal text-[#F5F1E8] uppercase tracking-[0.08em] text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
+            <h1 className="mt-6 sm:mt-8 font-ethereal text-[#F5F1E8] uppercase tracking-[0.08em] text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
               Six <span className="text-[#D4AF37]">Houses</span>
             </h1>
           </FadeIn>
           <FadeIn delay={300}>
-            <p className="mt-10 max-w-2xl text-[#F5F1E8]/70 font-light text-base md:text-lg leading-relaxed">
+            <p className="mt-8 sm:mt-10 max-w-2xl text-[#F5F1E8]/70 font-light text-sm sm:text-base md:text-lg leading-relaxed">
               Each restaurant has its own voice. Together, they form a portfolio quietly devoted to the
               long evening, the unhurried bar, and the kind of dinner you remember years later.
             </p>
@@ -28,8 +28,8 @@ export default function Restaurants() {
       <div className="border-t border-[#D4AF37]/15" />
 
       {/* Grid */}
-      <section className="py-20 md:py-28 px-6 md:px-12 lg:px-16">
-        <div className="max-w-[1500px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+      <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16">
+        <div className="max-w-[1500px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 md:gap-10">
           {RESTAURANTS.map((r, i) => (
             <FadeIn key={r.slug} delay={i * 100}>
               <Link
@@ -52,8 +52,8 @@ export default function Restaurants() {
                   </span>
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 p-8 md:p-12">
-                  <h2 className="font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-3xl md:text-5xl group-hover:text-[#D4AF37] transition-colors duration-700">
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 md:p-12">
+                  <h2 className="font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl group-hover:text-[#D4AF37] transition-colors duration-700">
                     {r.name}
                   </h2>
                   <p className="mt-3 text-sm md:text-base text-[#F5F1E8]/70 font-light max-w-md">

@@ -1,0 +1,53 @@
+{
+  "summary": "End-to-end testing of The Houz Hospitality Group MVP. Backend (7 pytest tests) all pass — health endpoint returns expected payload with resend_configured=false and recipient=thehouzhospitalitygroup@gmail.com; POST /api/contact persists to MongoDB collection contact_inquiries and returns {status:success,id:uuid,email_sent:false,email_error:null}; invalid email and missing required fields correctly return 422; GET /api/contact returns list sorted desc with no _id. Frontend: all required data-testids present and working — 6 hero slides with prev/next/dots and auto-advance, navbar/footer with no About Us, mobile hamburger menu at 390px, 6 restaurant cards routing to detail pages, ambience+food sections, lightbox open/close/prev/next via menu button AND ambience tap, Story page founder photos+emails+6 milestones+reach-the-founders dual emails, Contact form submits to backend (verified network 200 + success state 'Thank you'), empty form shows toast and does NOT call backend, /about-us route renders nothing, color palette confined to black/gold/cream. ONE responsive bug: at tablet 768px the /contact page horizontally overflows (body 920px > viewport 768px) because the form grid columns kick in exactly at md breakpoint and push content off-screen.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "/contact at 768px (tablet)",
+        "issues": [
+          "Horizontal scroll appears — body scroll width 920px vs viewport 768px. The form section (md:col-span-7) overflows the right edge of the viewport at exactly the md breakpoint. Form labels/inputs render off-screen on the right.",
+          "Suggested fix: change the grid breakpoint in Contact.jsx from md: to lg: (so the two-column 5/7 layout activates at 1024px instead of 768px), OR add px-* horizontal padding + min-w-0 to grid children so they cannot exceed their container, OR change md:grid-cols-12 outer grid to a stack at md and split only at lg."
+        ]
+      },
+      {
+        "screen": "/about-us (unknown route)",
+        "issues": [
+          "Visiting /about-us renders an entirely blank page (no Navbar, no Footer) because there is no catch-all route. The requirement only says no About Us page should exist, so this is acceptable, but a 'Not Found' fallback inside <Layout/> would improve UX."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/backend_results.xml"
+  ],
+  "action_items": [
+    "Fix tablet (768px) horizontal overflow on /contact — switch the form layout breakpoint from md: to lg: in src/pages/Contact.jsx so the two-column form layout only activates at >=1024px, or add min-w-0 / overflow-hidden / proper px padding so the form column cannot exceed its grid cell.",
+    "(Optional UX polish) Add a NotFound route inside <Layout/> in App.js so unknown paths still show the nav/footer instead of a blank page."
+  ],
+  "critical_code_review_comments": [
+    "server.py default for CONTACT_RECIPIENT_EMAIL falls back to 'ashkhabia@gmail.com' if the env var is unset — env var is set correctly today, but the default contradicts the new spec. Recommend updating the default to 'thehouzhospitalitygroup@gmail.com' to be safe.",
+    "server.py uses @app.on_event('shutdown') which is deprecated in FastAPI; migrate to lifespan handlers when convenient (not blocking).",
+    "Frontend /about-us is unrouted and renders a completely blank screen (no navbar/footer). Add a 404/redirect-to-home route under <Layout/> for better UX.",
+    "No file size or DRY violations spotted. All interactive elements have data-testid attributes. MongoDB _id is correctly excluded in GET /api/contact."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (new file — 7 pytest tests covering health + contact CRUD + validation)"
+  ],
+  "success_rate": {
+    "backend": "100% (7/7 pytest pass)",
+    "frontend": "~96% (all required testids/flows work; one tablet responsive bug on /contact)"
+  },
+  "test_credentials": "None required — no auth in this app.",
+  "seed_data_creation": "Inserted 1 valid contact inquiry via pytest (TEST_QA Tester, qa_pytest@test.com) and 1 via UI test (QA Tester, qa@test.com) into MongoDB collection 'contact_inquiries'. Safe to leave — no PII / no production data.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend is fully verified — re-running /app/backend/tests/backend_test.py is sufficient for regression. For the frontend, focus retest on (a) /contact at 768px viewport to confirm horizontal scroll is gone, (b) /contact form submission still returns 200 with success state, (c) make sure no other page regressed from the contact-layout change. Hero auto-advance was visually verified (slides change every ~5.5s); active-dot CSS detection via 'w-8' class match was inconclusive in script, so if you need a programmatic check, compare the background image of the active slide before/after a 6s wait instead.",
+  "rca of the issue": "Tablet 768px /contact overflow: Contact.jsx uses an outer grid 'grid md:grid-cols-12 gap-16' and the form lives in 'md:col-span-7'. At exactly 768px (md breakpoint) the 12-col grid + 64px gap + form's intrinsic min-width (caused by the inner 2-col 'md:grid-cols-2 gap-10' for email/phone) pushes the form column past 480px while the left column still claims 5/12 of the viewport. Combined with absent min-w-0 on the children, total content width exceeds 768px and triggers horizontal scroll. Reproduction: set viewport to 768x1024, navigate to /contact — page scrolls horizontally and FULL NAME / EMAIL / PHONE labels appear partially clipped. Mitigation options: (1) push the two-column split to lg: instead of md:, (2) add min-w-0 to the col-span-7 wrapper, (3) reduce gap-16 to gap-8 at md, (4) make the email/phone inner grid grid-cols-1 at md and only md:grid-cols-2 at lg."
+}

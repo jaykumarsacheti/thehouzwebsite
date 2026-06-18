@@ -45,13 +45,13 @@ export default function Contact() {
 
   return (
     <div data-testid="contact-page" className="bg-[#0A0A0A] text-[#F5F1E8] min-h-screen">
-      <section className="pt-40 md:pt-48 pb-12 md:pb-20 px-6 md:px-12 lg:px-16">
+      <section className="pt-32 sm:pt-40 md:pt-48 pb-10 sm:pb-12 md:pb-20 px-5 sm:px-6 md:px-10 lg:px-16">
         <div className="max-w-[1400px] mx-auto">
           <FadeIn>
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Contact —</p>
           </FadeIn>
           <FadeIn delay={150}>
-            <h1 className="mt-8 font-ethereal text-[#F5F1E8] uppercase tracking-[0.08em] text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
+            <h1 className="mt-6 sm:mt-8 font-ethereal text-[#F5F1E8] uppercase tracking-[0.08em] text-4xl sm:text-5xl md:text-7xl lg:text-8xl leading-[0.95]">
               Reach <span className="text-[#D4AF37]">Out</span>
             </h1>
           </FadeIn>
@@ -60,7 +60,7 @@ export default function Contact() {
 
       <div className="border-t border-[#D4AF37]/15" />
 
-      <section className="py-20 md:py-28 px-6 md:px-12 lg:px-16">
+      <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16">
         <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20">
           <FadeIn className="md:col-span-5">
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Send us a note —</p>
@@ -71,14 +71,12 @@ export default function Contact() {
             <div className="mt-12 space-y-6 text-sm text-[#F5F1E8]/70 font-light">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] mb-2">Inquiries</p>
-                <a href="mailto:ashkhabia@gmail.com" className="gold-link text-[#F5F1E8]">
-                  ashkhabia@gmail.com
-                </a>
-              </div>
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] mb-2">Founders</p>
-                <a href="mailto:prakher.agarwal@gmail.com" className="gold-link text-[#F5F1E8]">
-                  prakher.agarwal@gmail.com
+                <a
+                  href="mailto:thehouzhospitalitygroup@gmail.com"
+                  data-testid="contact-info-email"
+                  className="gold-link text-[#F5F1E8] break-all"
+                >
+                  thehouzhospitalitygroup@gmail.com
                 </a>
               </div>
             </div>

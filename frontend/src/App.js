@@ -7,7 +7,6 @@ import Home from "@/pages/Home";
 import Story from "@/pages/Story";
 import Restaurants from "@/pages/Restaurants";
 import RestaurantDetail from "@/pages/RestaurantDetail";
-import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 
 function App() {
@@ -20,7 +19,6 @@ function App() {
             <Route path="/our-story" element={<Story />} />
             <Route path="/our-restaurants" element={<Restaurants />} />
             <Route path="/our-restaurants/:slug" element={<RestaurantDetail />} />
-            <Route path="/about-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
           </Route>
         </Routes>
