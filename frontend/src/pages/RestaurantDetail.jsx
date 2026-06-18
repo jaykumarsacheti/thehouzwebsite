@@ -2,7 +2,6 @@ import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { MapPin, X, ChevronLeft, ChevronRight, Instagram, ArrowRight } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
-import MenuScroll from "@/components/MenuScroll";
 import { RESTAURANTS, FOOD_CATEGORIES } from "@/data/restaurants";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
@@ -10,6 +9,7 @@ export default function RestaurantDetail() {
   const { slug } = useParams();
   const restaurant = RESTAURANTS.find((r) => r.slug === slug);
   const [lightbox, setLightbox] = useState({ open: false, images: [], index: 0 });
+  const [menuOpen, setMenuOpen] = useState(false);
 
   if (!restaurant) {
     return (
@@ -106,6 +106,16 @@ export default function RestaurantDetail() {
                 </span>
               </a>
             )}
+
+            <div className="mt-8 sm:mt-10">
+              <button
+                onClick={() => setMenuOpen(true)}
+                data-testid="open-menu"
+                className="border border-[#D4AF37] text-[#D4AF37] px-8 py-3 uppercase tracking-[0.3em] text-[11px] hover:bg-[#D4AF37] hover:text-[#0A0A0A] transition-all duration-700"
+              >
+                View Menu
+              </button>
+            </div>
           </FadeIn>
 
           <FadeIn delay={200} className="md:col-span-7">
@@ -184,27 +194,6 @@ export default function RestaurantDetail() {
           </div>
         </section>
       ))}
-
-      {/* Menu — vertical scrolling reader */}
-      <section
-        id="menu"
-        data-testid="menu-section"
-        className="py-20 sm:py-28 md:py-36 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15 bg-[#000000]"
-      >
-        <div className="max-w-[1100px] mx-auto">
-          <FadeIn className="text-center mb-12 sm:mb-16 md:mb-20">
-            <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— The Menu —</p>
-            <h2 className="mt-5 sm:mt-6 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-2xl sm:text-3xl md:text-5xl">
-              Read &amp; Linger
-            </h2>
-            <p className="mt-5 sm:mt-6 text-[#F5F1E8]/55 font-light text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-              Scroll slowly. Each page reveals as you pass — a quiet way to read what we&apos;re
-              pouring and plating tonight.
-            </p>
-          </FadeIn>
-          <MenuScroll images={restaurant.menu} />
-        </div>
-      </section>
 
       {/* Map */}
       <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16 border-t border-[#D4AF37]/15">
@@ -380,6 +369,59 @@ export default function RestaurantDetail() {
               )}
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Menu modal — compact vertical scroll, opens on View Menu */}
+      <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
+        <DialogContent
+          data-testid="menu-dialog"
+          className="max-w-[560px] w-[92vw] sm:w-[88vw] h-[88vh] p-0 bg-[#0A0A0A] border border-[#D4AF37]/30 rounded-none flex flex-col [&>button]:hidden"
+        >
+          <div className="relative flex items-center justify-between px-5 sm:px-7 py-4 border-b border-[#D4AF37]/20 flex-shrink-0">
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.4em] text-[#D4AF37]">Menu</p>
+              <p className="mt-1 font-ethereal text-[#F5F1E8] uppercase tracking-[0.06em] text-base sm:text-lg leading-none">
+                {restaurant.name}
+              </p>
+            </div>
+            <button
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+              data-testid="menu-close"
+              className="text-[#D4AF37] hover:text-[#F5F1E8] p-2 transition-colors duration-500"
+            >
+              <X size={20} strokeWidth={1.2} />
+            </button>
+          </div>
+
+          <div
+            data-testid="menu-scroll-container"
+            className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8"
+          >
+            {restaurant.menu.map((src, i) => (
+              <div
+                key={src + i}
+                data-testid={`menu-image-${i}`}
+                className="relative group"
+                style={{ animation: `ethereal-fade-up 800ms cubic-bezier(0.25,1,0.5,1) ${i * 80}ms both` }}
+              >
+                <div className="absolute -inset-[3px] border border-[#D4AF37]/30 group-hover:border-[#D4AF37]/70 transition-colors duration-700" />
+                <img
+                  src={src}
+                  alt={`${restaurant.name} menu page ${i + 1}`}
+                  loading="lazy"
+                  className="relative w-full h-auto object-contain bg-black"
+                />
+                <p className="mt-2 sm:mt-3 text-[9px] uppercase tracking-[0.4em] text-[#F5F1E8]/40 text-center">
+                  Page {String(i + 1).padStart(2, "0")}
+                </p>
+              </div>
+            ))}
+            <div className="text-center pt-2 pb-2 text-[9px] uppercase tracking-[0.4em] text-[#D4AF37]/60">
+              — End of menu —
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
