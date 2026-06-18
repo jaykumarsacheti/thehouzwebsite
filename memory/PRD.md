@@ -25,13 +25,15 @@ Build a minimal, ultra-luxury showcase-only website (no booking/reservation) for
 
 ## Implemented (2026-02)
 - 4 routes + 6 restaurant detail pages.
-- Hero slider with auto-advance, manual controls, gold dot indicators.
-- Restaurants grid + detail pages with ambience gallery, 4 food category galleries (16 images), menu lightbox (shadcn Dialog), embedded dark-styled Google Maps iframe.
+- Hero slider with auto-advance, manual controls, gold dot indicators, mobile-tuned text & touch targets.
+- Restaurants grid + detail pages with Gallery (renamed from Inside the house), 4 food category galleries (16 images), per-restaurant Instagram CTA, embedded dark-styled Google Maps iframe.
+- **Vertical scrolling menu reader** (`MenuScroll` component) — 5 menu images per restaurant, IntersectionObserver-driven active page highlight, gold hairline frame on active image, fade/scale animation, side dot navigation on desktop, page counter.
+- **Quick Links** section on every restaurant detail page — three other houzes + nav links + Instagram link.
 - Our Story: owner cards w/ direct emails (`ashkhabia@gmail.com`, `prakher.agarwal@gmail.com`), 6-milestone timeline, dual "Reach the founders" emails section.
 - Contact form (POST `/api/contact`) → Stores in MongoDB `contact_inquiries`, sends via Resend if key configured.
-- Logo image + "THE HOUZ / HOSPITALITY GROUP" wordmark in navbar + footer.
-- Mobile hamburger menu, tablet & mobile padding tuned, contact form fixed for 768px.
-- All backend tests pass (7/7 pytest); frontend E2E pass (~96%).
+- Logo image + "HOSPITALITY GROUP" wordmark in navbar + footer (no duplicate "THE HOUZ" — the logo art carries it).
+- Mobile hamburger menu, full mobile/tablet polish — no horizontal overflow at 390 / 768 / 1024 / 1440.
+- Backend tests pass (7/7 pytest); frontend E2E 100% on iteration 3.
 
 ## Prioritized Backlog (Next)
 - **P0** — User to supply `RESEND_API_KEY` (sign up at resend.com → API Keys) so contact form actually sends email. In Resend testing mode, ensure the recipient is the same address used for signup, OR verify a sending domain.
