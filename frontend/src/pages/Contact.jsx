@@ -61,8 +61,8 @@ export default function Contact() {
       <div className="border-t border-[#D4AF37]/15" />
 
       <section className="py-16 sm:py-20 md:py-28 px-5 sm:px-6 md:px-10 lg:px-16">
-        <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20">
-          <FadeIn className="md:col-span-5">
+        <div className="max-w-[1300px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+          <FadeIn className="lg:col-span-5 min-w-0">
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#D4AF37]">— Send us a note —</p>
             <h2 className="mt-6 font-serif-display text-3xl md:text-4xl leading-[1.3] text-[#F5F1E8]">
               For private dining, group visits, press, or anything in between — we read every note
@@ -82,7 +82,7 @@ export default function Contact() {
             </div>
           </FadeIn>
 
-          <div className="md:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             {submitted ? (
               <FadeIn>
                 <div
@@ -124,7 +124,7 @@ export default function Contact() {
                     className="bg-transparent border-0 border-b border-[#D4AF37]/30 text-[#F5F1E8] placeholder-[#F5F1E8]/30 px-0 py-3 w-full focus:outline-none focus:border-[#D4AF37] transition-colors font-light"
                   />
                 </Field>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10">
                   <Field label="Email" required>
                     <input
                       type="email"
